@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { projects } from '../data/projects';
 import { site } from '../data/site';
 
@@ -13,42 +12,35 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="bg-white dark:bg-bg-dark">
-      <div className="section-container">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center md:text-left"
-          >
-            <h2 className="mb-12 text-balance">
-              Passionate about <span className="text-zinc-400">learning</span> and <span className="text-primary">creating</span> innovative solutions.
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-12 text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              <p>
-                Hello, I am Netra Nyaupane. I graduated from Fisk University with a B.S. in Computer Science in
-                May 2026 and now work as a Software Engineer at Goldman Sachs. I'm not only passionate about
-                learning but also driven to create innovative software solutions.
-              </p>
-              <p>
-                Proficient in Python, Java, and web development, I've built everything from full-stack research tools
-                to real-time chat apps. Along the way I've worked on NSF-supported research, NASA's student rocket
-                competition, and mentoring and teaching programs that sharpened my communication and leadership skills.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-black/5 dark:border-white/10 mt-16">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <h4 className="text-4xl font-bold text-zinc-900 dark:text-white mb-1">{stat.value}</h4>
-                  <p className="text-[11px] uppercase tracking-widest font-bold text-zinc-400">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+    <section id="about" className="band section">
+      <div className="container">
+        <div className="grid12">
+          <h2 className="statement">
+            Passionate about learning and creating innovative solutions.
+          </h2>
         </div>
+
+        <div className="grid12 about__text">
+          <p>
+            Hello, I am Netra Nyaupane. I graduated from Fisk University with a B.S. in Computer Science in
+            May 2026 and now work as a Software Engineer at Goldman Sachs. I’m not only passionate about
+            learning but also driven to create innovative software solutions.
+          </p>
+          <p>
+            Proficient in Python, Java, and web development, I’ve built everything from full-stack research tools
+            to real-time chat apps. Along the way I’ve worked on NSF-supported research, NASA’s student rocket
+            competition, and mentoring and teaching programs that sharpened my communication and leadership skills.
+          </p>
+        </div>
+
+        <dl className="figures">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dd>{stat.value}</dd>
+              <dt className="label">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

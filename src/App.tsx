@@ -1,4 +1,4 @@
-import React from 'react';
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,28 +7,45 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
+import { site } from './data/site';
+
+const footerLinks = [
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Resume', href: '#resume' },
+  { name: 'GitHub', href: site.github },
+  { name: 'LinkedIn', href: site.linkedin },
+];
 
 export default function App() {
   return (
-    <div className="min-h-screen">
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
+        <About />
         <Experience />
+        <Skills />
         <Resume />
         <Contact />
       </main>
-      
-      <footer className="py-12 border-t border-zinc-200 dark:border-zinc-800 text-center">
-        <div className="section-container">
-          <p className="text-zinc-500 text-sm">
+
+      <footer className="foot">
+        <div className="container">
+          <p className="foot__mast">{site.name}</p>
+          <nav className="foot__links" aria-label="Footer">
+            {footerLinks.map((l) => (
+              <a key={l.name} href={l.href} className="link" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                {l.name}
+              </a>
+            ))}
+          </nav>
+          <p className="foot__legal">
             © {new Date().getFullYear()} Netra Nyaupane. Built with React and Tailwind.
           </p>
         </div>
       </footer>
-    </div>
+    </MotionConfig>
   );
 }
