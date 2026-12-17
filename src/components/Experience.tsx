@@ -13,7 +13,6 @@ export default function Experience() {
       <div className="container">
         <Reveal className="head">
           <div>
-            <p className="kicker">03 / experience</p>
             <h2>Professional Journey.</h2>
           </div>
           <p className="lead">
@@ -26,7 +25,7 @@ export default function Experience() {
             <motion.div className="timeline__fill" style={{ scaleY: fill }} />
           </div>
           {experiences.map((exp) => (
-            <Reveal as="article" key={`${exp.company}-${exp.role}`} className="job" y={32}>
+            <Reveal as="article" key={`${exp.company}-${exp.role}`} className="job">
               <span className="job__node" aria-hidden="true" />
               <p className="job__when mono">{exp.period}</p>
               <div className="job__main">

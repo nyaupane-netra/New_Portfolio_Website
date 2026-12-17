@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { animate, useInView, useReducedMotion } from 'motion/react';
-import { projects } from '../data/projects';
 import { site } from '../data/site';
 import Reveal from './Reveal';
 
@@ -11,7 +10,7 @@ function CountUp({ value }: { value: string }) {
   const inView = useInView(ref as RefObject<HTMLElement>, { once: true, margin: '0px 0px -10% 0px' });
   const still = useReducedMotion();
   const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
-  const [shown, setShown] = useState(match && !still ? `0${match[2]}` : value);
+  const [shown, setShown] = useState(value);
 
   useEffect(() => {
     if (!match || still || !inView) return;
@@ -33,10 +32,9 @@ export default function About() {
   const yearsCoding = Math.max(1, new Date().getFullYear() - site.codingSince);
 
   const stats = [
-    { value: String(projects.length), label: 'Featured Projects' },
-    { value: `${yearsCoding}+`, label: 'Years Coding' },
-    { value: site.gpa, label: 'GPA (B.S. Computer Science)' },
-    { value: 'Fisk', label: 'University' },
+    { value: site.gpa, label: 'GPA at Fisk University' },
+    { value: `${yearsCoding}+`, label: 'Years coding' },
+    { value: '500+', label: 'Users on CollabNext' },
   ];
 
   return (
@@ -44,10 +42,9 @@ export default function About() {
       <div className="container">
         <div className="about__grid">
           <Reveal>
-            <p className="kicker" style={{ marginBottom: 16 }}>02 / about</p>
             <h2>Passionate about learning and creating innovative solutions.</h2>
           </Reveal>
-          <Reveal className="about__text" delay={0.1}>
+          <Reveal className="about__text">
             <p>
               Hello, I am Netra Nyaupane. I graduated from Fisk University with a B.S. in Computer Science in
               May 2026 and now work as a Software Engineer at Goldman Sachs. I’m not only passionate about

@@ -26,7 +26,8 @@ export default function NetworkCanvas({ className }: { className?: string }) {
       w = rect.width; h = rect.height;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(110, (w * h) / 13000));
+      const cap = w < 640 ? 36 : 110;
+      const count = Math.round(Math.min(cap, (w * h) / 13000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -103,7 +104,8 @@ export default function NetworkCanvas({ className }: { className?: string }) {
     resize();
     io.observe(canvas);
     window.addEventListener('resize', resize);
-    if (!still) {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    if (!still && fine) {
       window.addEventListener('pointermove', onMove);
       document.addEventListener('pointerleave', onLeave);
     }

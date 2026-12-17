@@ -1,13 +1,5 @@
-import type { MouseEvent } from 'react';
 import { projects } from '../data/projects';
 import Reveal from './Reveal';
-
-function track(e: MouseEvent<HTMLElement>) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  el.style.setProperty('--my', `${e.clientY - r.top}px`);
-}
 
 export default function Projects() {
   return (
@@ -15,7 +7,6 @@ export default function Projects() {
       <div className="container">
         <Reveal className="head">
           <div>
-            <p className="kicker">01 / work</p>
             <h2>Featured Projects.</h2>
           </div>
           <p className="lead">
@@ -25,11 +16,8 @@ export default function Projects() {
 
         <div className="cards">
           {projects.map((project, idx) => (
-            <Reveal as="article" key={project.title} delay={(idx % 3) * 0.08} onMouseMove={track} className={idx === 0 ? 'card card--lead' : 'card'}>
-                <div className="card__top">
-                  <span className="mono">{String(idx + 1).padStart(2, '0')}</span>
-                  <project.icon size={20} aria-hidden="true" />
-                </div>
+            <Reveal as="article" key={project.title} className={idx === 0 ? 'card card--lead' : 'card'}>
+                <project.icon size={22} aria-hidden="true" className="card__icon" />
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <ul className="chips" aria-label="Built with">

@@ -1,68 +1,56 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { site } from '../data/site';
-import { projects } from '../data/projects';
 import NetworkCanvas from './NetworkCanvas';
-
-const stacks = ['Python', 'Java', 'React', 'Spring Boot', 'the web'];
 
 type Seg = { t: string; c?: 'p' | 'k' | 's' };
 
-function useTerminal(lines: Seg[][], still: boolean) {
-  const total = useMemo(() => lines.reduce((n, l) => n + l.reduce((m, s) => m + s.t.length, 0) + 1, 0), [lines]);
-  const [count, setCount] = useState(still ? total : 0);
+const lines: Seg[][] = [
+  [{ t: '$ ', c: 'p' }, { t: 'cat profile.json' }],
+  [{ t: '{' }],
+  [{ t: '  "school": ', c: 'k' }, { t: '"Fisk University, B.S. Computer Science"', c: 's' }, { t: ',' }],
+  [{ t: '  "location": ', c: 'k' }, { t: `"${site.location}"`, c: 's' }, { t: ',' }],
+  [{ t: '  "stack": ', c: 'k' }, { t: '["Python", "Java", "React", "Spring Boot"]', c: 's' }, { t: ',' }],
+  [{ t: '  "open_to": ', c: 'k' }, { t: '"new projects and ideas"', c: 's' }],
+  [{ t: '}' }],
+];
+
+const total = lines.reduce((n, l) => n + l.reduce((m, s) => m + s.t.length, 0) + 1, 0);
+
+/** Types the profile out once. The full text is always in the DOM for screen readers and no-script readers. */
+function useTyped(still: boolean) {
+  const [count, setCount] = useState(total);
   useEffect(() => {
-    if (still) { setCount(total); return; }
+    if (still) return;
+    setCount(0);
     let i = 0;
     const id = window.setInterval(() => {
       i += 2;
       setCount(Math.min(i, total));
       if (i >= total) window.clearInterval(id);
-    }, 22);
+    }, 24);
     return () => window.clearInterval(id);
-  }, [still, total]);
+  }, [still]);
   return count;
 }
 
 export default function Hero() {
   const still = !!useReducedMotion();
-  const [stackIdx, setStackIdx] = useState(0);
+  const count = useTyped(still);
 
-  useEffect(() => {
-    if (still) return;
-    const id = window.setInterval(() => setStackIdx((i) => (i + 1) % stacks.length), 2200);
-    return () => window.clearInterval(id);
-  }, [still]);
-
-  const lines: Seg[][] = useMemo(() => [
-    [{ t: '$ ', c: 'p' }, { t: 'whoami' }],
-    [{ t: site.name }],
-    [{ t: '$ ', c: 'p' }, { t: 'cat profile.json' }],
-    [{ t: '{' }],
-    [{ t: '  "role": ', c: 'k' }, { t: '"Software Engineer"', c: 's' }, { t: ',' }],
-    [{ t: '  "company": ', c: 'k' }, { t: '"Goldman Sachs"', c: 's' }, { t: ',' }],
-    [{ t: '  "school": ', c: 'k' }, { t: '"Fisk University, B.S. CS"', c: 's' }, { t: ',' }],
-    [{ t: '  "gpa": ', c: 'k' }, { t: `"${site.gpa}"`, c: 's' }, { t: ',' }],
-    [{ t: '  "location": ', c: 'k' }, { t: `"${site.location}"`, c: 's' }],
-    [{ t: '}' }],
-    [{ t: '$ ', c: 'p' }, { t: 'ls projects/' }],
-    [{ t: projects.map((p) => p.title.toLowerCase().replace(/\s+/g, '-')).join('  ') }],
-  ], []);
-
-  const count = useTerminal(lines, still);
-
-  let left = count;
-  const rendered = lines.map((line, li) => {
-    const segs = line.map((s, si) => {
-      if (left <= 0) return null;
-      const text = s.t.slice(0, left);
-      left -= s.t.length;
-      return <span key={si} className={s.c}>{text}</span>;
+  const rendered = useMemo(() => {
+    let left = count;
+    return lines.map((line, li) => {
+      const segs = line.map((s, si) => {
+        const text = left > 0 ? s.t.slice(0, left) : '';
+        left -= s.t.length;
+        return <span key={si} className={s.c}>{text}</span>;
+      });
+      const showBreak = left > 0;
+      left -= 1;
+      return <span key={li}>{segs}{showBreak && '\n'}</span>;
     });
-    const showBreak = left > 0;
-    left -= 1;
-    return <span key={li}>{segs}{showBreak && '\n'}</span>;
-  });
+  }, [count]);
 
   return (
     <section className="hero" aria-labelledby="hero-name">
@@ -71,67 +59,20 @@ export default function Hero() {
 
       <div className="container hero__grid">
         <div>
-          <motion.p className="kicker" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-            Software engineer at Goldman Sachs
-          </motion.p>
-          <motion.h1
-            id="hero-name"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Netra <span className="grad">Nyaupane</span>
-          </motion.h1>
-
-          <motion.div className="rotator" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-            <span className="rotator__prompt">&gt;</span>
-            <span>building with</span>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={stacks[stackIdx]}
-                style={{ color: 'var(--signal)' }}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-              >
-                {stacks[stackIdx]}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-
-          <motion.p
-            className="lead"
-            style={{ marginTop: 20 }}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-          >
-            Fisk University Computer Science graduate. I specialize in Python, Java, and modern web technologies to create impactful digital experiences.
-          </motion.p>
-
-          <motion.div className="actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55 }}>
+          <h1 id="hero-name" className="enter">{site.name}</h1>
+          <p className="lead enter enter--2">
+            Software engineer at Goldman Sachs, building with Python, Java and the web.
+          </p>
+          <div className="actions enter enter--3">
             <a href="#projects" className="btn">View Projects</a>
             <a href="#resume" className="btn btn--ghost">Resume</a>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="term"
-          initial={{ opacity: 0, y: 32, rotateX: 8 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformPerspective: 1200 }}
-        >
-          <div className="term__bar mono">
-            <span>~/netra</span>
-            <span>zsh</span>
-          </div>
-          <pre className="term__body" aria-label={`Profile: ${site.name}, Software Engineer at Goldman Sachs`}>
-            {rendered}
-            <span className="term__cursor" aria-hidden="true" />
-          </pre>
-        </motion.div>
+        <pre className="code enter--tilt" aria-label="Profile: Fisk University, B.S. Computer Science; Nashville, TN; Python, Java, React, Spring Boot; open to new projects and ideas.">
+          <span aria-hidden="true">{rendered}</span>
+          <span className="code__cursor" aria-hidden="true" />
+        </pre>
       </div>
     </section>
   );

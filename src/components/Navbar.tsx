@@ -44,7 +44,7 @@ export default function Navbar() {
     <nav className={cn('nav', (scrolled || isOpen) && 'nav--scrolled')}>
       <div className="container nav__bar">
         <a href="#" className="nav__mark" aria-label={site.name}>
-          <b>&gt;</b> netra_nyaupane<span className="caret" aria-hidden="true" />
+          <b>&gt;</b> netra_nyaupane
         </a>
 
         {/* Desktop Nav */}
@@ -61,7 +61,7 @@ export default function Navbar() {
           <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="nav__icon">
             <Linkedin size={18} />
           </a>
-          <a href={`mailto:${site.email}`} className="btn btn--ghost" style={{ minHeight: 40, marginLeft: 8 }}>
+          <a href={`mailto:${site.email}`} className="btn btn--ghost btn--s" style={{ marginLeft: 8 }}>
             Email me
           </a>
         </div>

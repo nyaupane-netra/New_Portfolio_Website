@@ -13,7 +13,6 @@ export default function Contact() {
       <div className="container">
         <Reveal className="head">
           <div>
-            <p className="kicker">06 / contact</p>
             <h2>Get in touch.</h2>
           </div>
           <p className="lead">
@@ -21,23 +20,21 @@ export default function Contact() {
           </p>
         </Reveal>
 
+        <Reveal>
+          <a href={`mailto:${site.email}`} className="contact__mail">
+            {site.email}
+          </a>
+        </Reveal>
+
         <div className="contact__grid">
           <Reveal>
             <dl className="contact__list">
               <div>
-                <dt className="mono">email</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`} className="link">
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="mono">location</dt>
+                <dt className="label">Location</dt>
                 <dd>{site.location}</dd>
               </div>
               <div>
-                <dt className="mono">elsewhere</dt>
+                <dt className="label">Elsewhere</dt>
                 <dd className="contact__links">
                   {socials.map(({ label, href }) => (
                     <a
@@ -56,7 +53,7 @@ export default function Contact() {
             </dl>
           </Reveal>
 
-          <Reveal className="contact__note" delay={0.1}>
+          <Reveal className="contact__note">
             <h3>Let’s talk.</h3>
             <p>
               The quickest way to reach me is email. Tell me a bit about what you have in mind and I’ll get back to you.

@@ -47,7 +47,6 @@ export default function Skills() {
       <div className="container">
         <Reveal className="head">
           <div>
-            <p className="kicker">04 / stack</p>
             <h2>Technical Arsenal.</h2>
           </div>
           <p className="lead">
@@ -63,12 +62,9 @@ export default function Skills() {
 
       <div className="container">
         <div className="skillgrid">
-          {skillCategories.map((category, idx) => (
-            <Reveal key={category.title} className="skill" delay={(idx % 3) * 0.08}>
-              <h3>
-                <span className="mono">{String(idx + 1).padStart(2, '0')}</span>
-                {category.title}
-              </h3>
+          {skillCategories.map((category) => (
+            <Reveal key={category.title} className="skill">
+              <h3>{category.title}</h3>
               <ul className="chips">
                 {category.skills.map((skill) => (
                   <li key={skill}>{skill}</li>

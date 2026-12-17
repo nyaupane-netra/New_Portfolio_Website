@@ -6,7 +6,6 @@ export default function Resume() {
       <div className="container">
         <Reveal className="resume__panel">
           <div>
-            <p className="kicker">05 / resume</p>
             <h2>Curriculum Vitae.</h2>
             <p className="lead">
               Download my full resume for a detailed look at my experience, education, and certifications.
