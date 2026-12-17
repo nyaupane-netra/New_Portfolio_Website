@@ -15,27 +15,44 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const sections = navLinks
+      .map((l) => document.querySelector(l.href))
+      .filter((el): el is Element => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(`#${e.target.id}`); });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <nav className={cn('nav', scrolled && 'nav--scrolled')}>
+    <nav className={cn('nav', (scrolled || isOpen) && 'nav--scrolled')}>
       <div className="container nav__bar">
-        <a href="#" className="nav__mark">
-          {site.name}
+        <a href="#" className="nav__mark" aria-label={site.name}>
+          <b>&gt;</b> netra_nyaupane<span className="caret" aria-hidden="true" />
         </a>
 
         {/* Desktop Nav */}
         <div className="nav__links">
           {navLinks.map((link) => (
-            <a key={link.name} href={link.href} className="nav__link">
+            <a key={link.name} href={link.href} className="nav__link" aria-current={active === link.href ? 'true' : undefined}>
               {link.name}
+              {active === link.href && <motion.span layoutId="nav-dot" className="nav__dot" />}
             </a>
           ))}
           <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="nav__icon">
@@ -44,7 +61,7 @@ export default function Navbar() {
           <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="nav__icon">
             <Linkedin size={18} />
           </a>
-          <a href={`mailto:${site.email}`} className="btn btn--quiet">
+          <a href={`mailto:${site.email}`} className="btn btn--ghost" style={{ minHeight: 40, marginLeft: 8 }}>
             Email me
           </a>
         </div>
@@ -64,10 +81,10 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
             className="nav__sheet"
           >
             <div className="container">

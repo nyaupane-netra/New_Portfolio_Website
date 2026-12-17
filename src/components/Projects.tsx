@@ -1,26 +1,43 @@
+import type { MouseEvent } from 'react';
 import { projects } from '../data/projects';
+import Reveal from './Reveal';
+
+function track(e: MouseEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
 
 export default function Projects() {
   return (
-    <section id="projects" className="section--s">
+    <section id="projects" className="section">
       <div className="container">
-        <div className="grid12">
-          <div className="head">
+        <Reveal className="head">
+          <div>
+            <p className="kicker">01 / work</p>
             <h2>Featured Projects.</h2>
           </div>
-          <p className="aside lead">
+          <p className="lead">
             A selection of my recent work, ranging from complex web applications to experimental software.
           </p>
-        </div>
+        </Reveal>
 
-        <ol className="index">
+        <div className="cards">
           {projects.map((project, idx) => (
-            <li key={project.title} className={`grid12 index__row${idx === 0 ? ' index__row--lead' : ''}`}>
-              <h3>{project.title}</h3>
-              <p className="index__desc">{project.description}</p>
-              <div className="index__meta">
-                <p className="index__stack">{project.tags.join(', ')}</p>
-                <div className="index__links">
+            <Reveal as="article" key={project.title} delay={(idx % 3) * 0.08} onMouseMove={track} className={idx === 0 ? 'card card--lead' : 'card'}>
+                <div className="card__top">
+                  <span className="mono">{String(idx + 1).padStart(2, '0')}</span>
+                  <project.icon size={20} aria-hidden="true" />
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="chips" aria-label="Built with">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <div className="card__links">
                   {project.liveUrl && (
                     <a href={project.liveUrl} target="_blank" rel="noreferrer" className="link">
                       Live Demo
@@ -32,10 +49,9 @@ export default function Projects() {
                     </a>
                   )}
                 </div>
-              </div>
-            </li>
+            </Reveal>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

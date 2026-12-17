@@ -33,7 +33,8 @@ export default function App() {
 
       <footer className="foot">
         <div className="container">
-          <p className="foot__mast">{site.name}</p>
+          <div className="foot__row">
+          <p className="mono" style={{ color: 'var(--ink)' }}>&gt; netra_nyaupane</p>
           <nav className="foot__links" aria-label="Footer">
             {footerLinks.map((l) => (
               <a key={l.name} href={l.href} className="link" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
@@ -41,6 +42,7 @@ export default function App() {
               </a>
             ))}
           </nav>
+          </div>
           <p className="foot__legal">
             © {new Date().getFullYear()} Netra Nyaupane. Built with React and Tailwind.
           </p>

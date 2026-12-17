@@ -1,32 +1,46 @@
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { experiences } from '../data/experience';
+import Reveal from './Reveal';
 
 export default function Experience() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+
   return (
-    <section id="experience" className="section--l">
+    <section id="experience" className="section">
       <div className="container">
-        <div className="grid12">
-          <div className="head">
+        <Reveal className="head">
+          <div>
+            <p className="kicker">03 / experience</p>
             <h2>Professional Journey.</h2>
           </div>
-          <p className="aside lead">
+          <p className="lead">
             A timeline of my professional career, highlighting key roles and achievements.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="rows">
+        <div className="timeline" ref={ref}>
+          <div className="timeline__rail" aria-hidden="true">
+            <motion.div className="timeline__fill" style={{ scaleY: fill }} />
+          </div>
           {experiences.map((exp) => (
-            <article key={`${exp.company}-${exp.role}`} className="grid12 rows__item">
-              <p className="rows__when mono">{exp.period}</p>
-              <div className="rows__who">
-                <h3>{exp.company}</h3>
-                <p>{exp.role}</p>
+            <Reveal as="article" key={`${exp.company}-${exp.role}`} className="job" y={32}>
+              <span className="job__node" aria-hidden="true" />
+              <p className="job__when mono">{exp.period}</p>
+              <div className="job__main">
+                <div>
+                  <h3>{exp.company}</h3>
+                  <p className="job__role">{exp.role}</p>
+                </div>
+                <ul>
+                  {exp.highlights.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="rows__what">
-                {exp.highlights.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
